@@ -1,0 +1,10 @@
+
+ CREATE TABLE student(StudentId int PRIMARY KEY AUTO_INCREMENT, FirstName VARCHAR(255) NOT NULL, LastName VARCHAR(255) NOT NULL, Email VARCHAR(255) NOT NULL);
+
+CREATE TABLE enrollment(
+    EnrollmentId INT AUTO_INCREMENT PRIMARY KEY,
+    StudentId int NOT NULL UNIQUE,
+    CourseName VARCHAR(100) NOT NULL,
+    EnrollmentDate INT NOT NULL,
+    CONSTRAINT fk_enrollment_student FOREIGN KEY(StudentId) REFERENCES student(StudentId) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB;
